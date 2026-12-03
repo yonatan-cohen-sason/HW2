@@ -23,17 +23,7 @@ public class BigramModel {
 
     // public static void main(String[] args) throws IOException {
     //     BigramModel v = new BigramModel();
-    //     String []x = v.buildVocabularyIndex("resources/bigram/all_you_need.txt");
-    //     int [][] z = v.buildCountsArray("resources/bigram/all_you_need.txt",x);
-    //     for (int [] i:z){
-    //         for (int j:i){
-    //             System.out.print(j);
-    //         }
-
-    //         System.out.println("");
-    //     }
-        
-        
+    //     v.saveModel("resources/bigram/all_you_need.txt");
     // }
 
     // DO NOT CHANGE THIS !!!
@@ -172,8 +162,36 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-        // TODO: implement
-    }
+        int vocabulary_length = mVocabulary.length;
+
+        File voc_FILE = new File(fileName +VOC_FILE_SUFFIX );
+        BufferedWriter bufferedWriter_voc =new BufferedWriter(new FileWriter(voc_FILE));
+
+        bufferedWriter_voc.write(String.format("%d words%n", vocabulary_length));
+        for (int i = 0; i < vocabulary_length; i++) {
+            bufferedWriter_voc.write(String.format("%d,%s%n", i, mVocabulary[i]));
+        }
+
+
+
+        File counts_FILE = new File(fileName +COUNTS_FILE_SUFFIX );
+        BufferedWriter bufferedWriter_counts =new BufferedWriter(new FileWriter(counts_FILE));
+
+        int count_length = mBigramCounts.length;
+
+        for (int x = 0; x < count_length; x++) {
+            for (int y = 0; y < count_length; y++){
+                int times = mBigramCounts[x][y];
+                if (times>0){
+                    bufferedWriter_counts.write(String.format("%d,%d:%d%n", x,y,times));
+                }
+            }
+            
+        }
+
+        bufferedWriter_counts.close();
+        bufferedWriter_voc.close();
+       }
 
     /*
      * @pre: fileName is a legal file path
