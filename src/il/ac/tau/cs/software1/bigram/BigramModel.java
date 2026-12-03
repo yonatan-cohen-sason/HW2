@@ -21,11 +21,6 @@ public class BigramModel {
 
 
 
-    // public static void main(String[] args) throws IOException {
-    //     BigramModel v = new BigramModel();
-    //     v.saveModel("resources/bigram/all_you_need.txt");
-    // }
-
     // DO NOT CHANGE THIS !!!
     public void initModel(String fileName) throws IOException {
         mVocabulary = buildVocabularyIndex(fileName);
@@ -235,8 +230,20 @@ public class BigramModel {
      * @post: if sentence is probable, according to the model, $ret = true, else, $ret = false
      */
     public boolean isLegalSentence(String sentence) { // Question 5
-        // TODO: implement
-        return false;
+        String[] trim_sentence = sentence.trim().split("\\s+");
+        if (trim_sentence.length == 1 && !trim_sentence[0].equals("")){
+            return (findIndex(mVocabulary,trim_sentence[0]) != -1);
+        }
+
+        for (int i = 0; i<trim_sentence.length-1;i++){
+            String word = trim_sentence[i];
+            String next_word = trim_sentence[i+1];
+            if (getBigramCount(word,next_word) == 0){
+                return false;
+            }
+        }
+
+        return true;
     }
 
     ///////////////////////////////////////////////////////////////////////////
