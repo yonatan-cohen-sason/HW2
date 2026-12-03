@@ -1,6 +1,12 @@
 package il.ac.tau.cs.software1.bigram;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Locale;
 
 public class BigramModel {
@@ -12,6 +18,18 @@ public class BigramModel {
 
     String[] mVocabulary;
     int[][] mBigramCounts;
+
+
+
+    // public static void main(String[] args) throws IOException {
+    //     BigramModel v = new BigramModel();
+    //     String []x = v.buildVocabularyIndex("resources/bigram/all_you_need.txt");
+    //     for (String i:x){
+    //         System.out.println(i);
+    //     }
+        
+        
+    // }
 
     // DO NOT CHANGE THIS !!!
     public void initModel(String fileName) throws IOException {
@@ -79,8 +97,38 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        // TODO: implement
-        return null;
+        StringBuilder vocabulary = new StringBuilder();
+        File fromFile = new File(fileName);
+        BufferedReader bufferedReader = new BufferedReader(new FileReader(fromFile));
+
+        String[] words = new String[MAX_VOCABULARY_SIZE];
+        int marker = 0;
+
+        String line;
+        while ((line = bufferedReader.readLine()) != null) {
+            vocabulary.append(line + " ");
+            }
+        bufferedReader.close();
+        
+        String vocab = vocabulary.toString();
+        String[] tokens = vocab.trim().split("\\s+");
+
+
+        for (String word: tokens){
+            
+            word = normalizeWord(word);
+            if ((findIndex(words,word) == -1) && marker < MAX_VOCABULARY_SIZE && word != null){
+                words[marker] = word;
+                marker++;
+            }
+        }
+
+        String [] vocab_arr  = new String[marker];
+        for (int i = 0; i<marker;i++){
+            vocab_arr[i] = words[i];
+        }
+        return vocab_arr;
+ 
     }
 
     /*
@@ -88,7 +136,7 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
-        // TODO: implement
+        int [][] counts = new int [vocabulary.length][vocabulary.length];
         return null;
     }
 
