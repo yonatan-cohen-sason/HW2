@@ -24,8 +24,13 @@ public class BigramModel {
     // public static void main(String[] args) throws IOException {
     //     BigramModel v = new BigramModel();
     //     String []x = v.buildVocabularyIndex("resources/bigram/all_you_need.txt");
-    //     for (String i:x){
-    //         System.out.println(i);
+    //     int [][] z = v.buildCountsArray("resources/bigram/all_you_need.txt",x);
+    //     for (int [] i:z){
+    //         for (int j:i){
+    //             System.out.print(j);
+    //         }
+
+    //         System.out.println("");
     //     }
         
         
@@ -137,8 +142,30 @@ public class BigramModel {
      */
     public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
         int [][] counts = new int [vocabulary.length][vocabulary.length];
-        return null;
+
+        File fromFile = new File(fileName);
+        BufferedReader bufferedReader = new BufferedReader(new FileReader(fromFile));
+
+        String line;
+        while ((line = bufferedReader.readLine()) != null) {
+                String[] tokens = line.trim().split("\\s+");
+
+                for (int i = 0; i<tokens.length-1 ;i++){
+                String word = normalizeWord(tokens[i]);
+                String next_word = normalizeWord(tokens[i+1]);
+                int index = findIndex(vocabulary, word);
+                int next_index = findIndex(vocabulary, next_word);
+                if (index != -1 && next_index != -1){
+                    counts[index][next_index] ++;
+            }
+            }
+            }
+        bufferedReader.close();
+        
+        
+        return counts;
     }
+    
 
     /*
      * @pre: the method initModel was called (the language model is initialized)
